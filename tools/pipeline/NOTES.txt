@@ -1,2 +1,3 @@
 NT scan duplicates: DjVu 0090 = 0088 (printed p80), 0091 = 0089 (p81). Skip with SKIP=90,91.
 Also DjVu 0108 = 0106 (p96), 0109 = 0107 (p97). Skip 90,91,108,109.
+NT duplicates also: 250 (=248), 251 (=249). Use SKIP=90,91,108,109,250,251
