@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="hil">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Ang Biblia 1912</title>
+<meta name="description" content="Ang Biblia sa Hiligaynon: ang orihinal nga badbad ni Eric Lund kag Braulio Manikan.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#6e1a26">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a book people read daily, calm and exact
+   IDEA the 1912 printed Bible page: drop chapter numeral, italic section notes, small verse figures
+   PICTURE the reading column itself, set like the printed page, under a cloth-bound header band
+   COLOUR white paper, near-black ink, oxblood binding #6e1a26, gilt #a87b22 for marks
+   TYPE Gentium Book Plus (handles ng̃ and accents as printed) + Inter for controls
+   LAYOUT laptop: one 36em reading column centred under a slim bound header; phone: same column, header shrinks to one row */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141110);--ink:light-dark(#1b1614,#ece4da);--soft:light-dark(#6b625c,#a89d93);--line:light-dark(#e7e0d8,#2e2724);--bind:light-dark(#6e1a26,#3a1016);--bindink:#f6ece2;--gilt:light-dark(#a87b22,#d6a94a);--mark:light-dark(#fbf1dc,#3a2e1a);--panel:light-dark(#faf8f6,#1d1917)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Gentium Book Plus",Georgia,serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+.ui{font-family:Inter,system-ui,sans-serif;font-size:15px}
+header{position:sticky;top:0;z-index:5;background:var(--bind);color:var(--bindink);padding:calc(env(safe-area-inset-top,0px) + 8px) max(4vw,12px,env(safe-area-inset-right,0px)) 8px max(4vw,12px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:8px;box-shadow:inset 0 -3px 0 var(--gilt)}
+header .brand{font-weight:700;letter-spacing:.01em;margin-right:auto;white-space:nowrap;font-size:18px}
+header .brand small{font-weight:400;opacity:.75;font-size:14px;margin-left:6px}
+.hb{background:transparent;border:1px solid color-mix(in srgb,var(--bindink) 35%,transparent);border-radius:8px;min-height:40px;padding:6px 12px;cursor:pointer}
+.hb:hover{background:color-mix(in srgb,var(--bindink) 12%,transparent)}
+.hb:focus-visible,.cell:focus-visible,.navb:focus-visible{outline:2px solid var(--gilt);outline-offset:2px}
+#where{font-weight:600}
+main{max-width:38em;margin:0 auto;padding:28px max(5vw,16px,env(safe-area-inset-left,0px)) 64px max(5vw,16px,env(safe-area-inset-right,0px))}
+.bookname{font-size:clamp(32px,6vw,46px);line-height:1.05;letter-spacing:-.01em;text-align:center;margin:8px 0 4px;font-weight:700}
+.src{text-align:center;color:var(--soft);margin:0 0 26px}
+.head{font-style:italic;text-align:center;color:var(--soft);font-size:15.5px;margin:0 2em 14px}
+.text{text-align:justify;hyphens:manual}
+.text p{margin:0 0 .2em}
+.drop{float:left;font-size:4.1em;line-height:.82;margin:.06em .12em 0 0;font-weight:700;color:var(--bind)}
+:root[data-theme=dark] .drop{color:var(--gilt)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .drop{color:var(--gilt)}}
+.v{cursor:pointer;border-radius:3px;transition:background .15s}
+.v.sel{background:var(--mark)}
+.v sup{font-family:Inter,system-ui,sans-serif;font-size:.62em;color:var(--gilt);font-weight:600;margin:0 .18em 0 .1em;vertical-align:.5em}
+#v1 sup{display:none}
+.navrow{display:flex;justify-content:space-between;gap:12px;margin-top:40px;border-top:1px solid var(--line);padding-top:18px}
+.navb{background:var(--panel);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 16px;cursor:pointer}
+.navb[disabled]{opacity:.35;cursor:default}
+.note{margin-top:28px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--soft);font-size:14px;line-height:1.5}
+.sheet{position:fixed;inset:0;z-index:10;background:color-mix(in srgb,#000 45%,transparent);display:flex;justify-content:center;align-items:flex-start;padding:calc(env(safe-area-inset-top,0px) + 56px) 12px 12px}
+.card{background:var(--bg);color:var(--ink);width:min(760px,100%);max-height:calc(100svh - 80px);overflow:auto;border-radius:14px;padding:18px 18px 22px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.card h2{font-size:20px;margin:6px 0 10px}
+.card h3{font-family:Inter,system-ui,sans-serif;font-size:13px;color:var(--soft);font-weight:600;margin:18px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:6px}
+.cell{border:1px solid var(--line);background:var(--panel);border-radius:8px;min-height:44px;padding:6px 10px;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.cgrid .cell{justify-content:center;text-align:center}
+.cell:hover{border-color:var(--gilt)}
+.cell.off{opacity:.42}
+.cell .dot{width:7px;height:7px;border-radius:50%;background:var(--gilt);flex:none}
+.cell.cur{background:var(--bind);color:var(--bindink);border-color:var(--bind)}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.x{background:none;border:none;font-size:26px;line-height:1;cursor:pointer;min-width:44px;min-height:44px;color:var(--soft)}
+#q{width:100%;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:10px 12px;font-size:16px}
+.hit{display:block;width:100%;text-align:left;border:none;border-bottom:1px solid var(--line);background:none;padding:10px 4px;cursor:pointer;line-height:1.5}
+.hit b{font-family:Inter,system-ui,sans-serif;font-size:13px;color:var(--gilt);display:block}
+.hit mark{background:var(--mark);color:inherit}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.seg{display:flex;gap:4px}
+.seg button{border:1px solid var(--line);background:var(--panel);border-radius:8px;min-width:44px;min-height:40px;padding:4px 10px;cursor:pointer}
+.seg button.on{background:var(--bind);color:var(--bindink);border-color:var(--bind)}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:20}
+@media(max-width:520px){.text{text-align:left}header .brand small{display:none}.hb{padding:6px 10px}main{padding-top:20px}}
+@media (prefers-reduced-motion:reduce){.v{transition:none}}
+</style>
+</head>
+<body>
+<header class="ui">
+  <div class="brand">Ang Biblia <small>Lund · Manikan</small></div>
+  <button class="hb" id="where" aria-label="Pilia ang tolon-an kag kapitulo">Genesis 1</button>
+  <button class="hb" id="find" aria-label="Pangita">Pangita</button>
+  <button class="hb" id="aa" aria-label="Pagpahamtang sang teksto">Aa</button>
+</header>
+<main id="main"><p class="src">Ginakarga…</p></main>
+<div id="layer"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// verse text may carry <i> for words printed in italics; everything else is escaped
+const rich=s=>esc(s).replace(/&lt;(\/?)i&gt;/g,"<$1i>");
+const store={get(k,d){try{const v=localStorage.getItem("hb:"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("hb:"+k,JSON.stringify(v))}catch(e){}}};
+let books=[],cache={},cur={b:"GEN",c:1},opts={size:store.get("size",17),ng:store.get("ng","printed")};
+const plainNg=s=>opts.ng==="printed"?s:s.normalize("NFD").replace(/g̃/g,"g").normalize("NFC");
+const fold=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+async function load(id){if(!cache[id]){const r=await fetch("data/"+id+".json");if(!r.ok)throw new Error(r.status);cache[id]=await r.json()}return cache[id]}
+const bk=id=>books.find(b=>b.id===id);
+function applyOpts(){document.body.style.fontSize=opts.size+"px"}
+function toast(t){const d=document.createElement("div");d.className="toast ui";d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),1800)}
+function route(){const m=location.hash.match(/^#([0-9A-Z]{3})-(\d+)$/);if(m&&bk(m[1]))cur={b:m[1],c:+m[2]};render()}
+function go(b,c){location.hash="#"+b+"-"+c}
+function neighbours(){const flat=[];books.forEach(b=>b.ready.forEach(c=>flat.push([b.id,c])));const i=flat.findIndex(x=>x[0]===cur.b&&x[1]===cur.c);return[flat[i-1],flat[i+1]]}
+async function render(){
+  const b=bk(cur.b);$("#where").textContent=b.name+" "+cur.c;store.set("last",cur);
+  const main=$("#main");
+  if(!b.ready.includes(cur.c)){main.innerHTML=`<h1 class="bookname">${esc(b.name)}</h1><p class="src ui">Kapitulo ${cur.c}</p><div class="note ui">Ini nga kapitulo ginahanda pa. Ang teksto ginakopya halin sa mga litrato sang 1912 nga Biblia kag ginausisa una ipakita diri.</div>`+navHtml();bindNav();return}
+  let d;try{d=await load(cur.b)}catch(e){main.innerHTML=`<div class="note ui">Indi makarga ang ${esc(b.name)}. Tilawi liwat.</div>`;return}
+  const ch=d.chapters.find(x=>x.c===cur.c);
+  let h=`<h1 class="bookname">${esc(b.name)}</h1><p class="src ui">${esc(d.source)}${ch.pages?` · pahina sang scan ${ch.pages.join(", ")}`:""}</p>`;
+  if(ch.verses[0].h)h+=`<p class="head">${rich(plainNg(ch.verses[0].h))}</p>`;
+  h+=`<div class="text"><p><span class="drop" aria-label="Kapitulo ${cur.c}">${cur.c}</span>`;
+  ch.verses.forEach((v,i)=>{if(i&&v.h)h+=`</p><p class="head">${rich(plainNg(v.h))}</p><p>`;h+=`<span class="v" id="v${v.v}" data-v="${v.v}"><sup>${v.v}</sup>${rich(plainNg(v.t))} </span>`});
+  h+=`</p></div>`+navHtml();
+  if(ch.status!=="proofread")h+=`<div class="note ui">Pilot: ini nga kapitulo gin-transcribe halin sa litrato sang pahina, apang wala pa mausisa sang tawo. Pinduta ang bersikulo para makopya.</div>`;
+  main.innerHTML=h;bindNav();window.scrollTo(0,0);
+  main.querySelectorAll(".v").forEach(s=>s.addEventListener("click",()=>{s.classList.toggle("sel");copySel()}));
+}
+function navHtml(){const[p,n]=neighbours();const lab=x=>x?esc(bk(x[0]).name+" "+x[1]):"";return`<div class="navrow ui"><button class="navb" id="prev" ${p?"":"disabled"}>‹ ${lab(p)||"Nauna"}</button><button class="navb" id="next" ${n?"":"disabled"}>${lab(n)||"Masunod"} ›</button></div>`}
+function bindNav(){const[p,n]=neighbours();$("#prev").onclick=()=>p&&go(...p);$("#next").onclick=()=>n&&go(...n)}
+async function copySel(){const sel=[...document.querySelectorAll(".v.sel")];if(!sel.length)return;const d=cache[cur.b],ch=d.chapters.find(x=>x.c===cur.c);
+  const vs=sel.map(s=>+s.dataset.v),txt=vs.map(n=>plainNg(ch.verses.find(v=>v.v===n).t).replace(/<\/?i>/g,"")).join(" ");
+  const ref=`${bk(cur.b).name} ${cur.c}:${vs.length>1?vs[0]+"-"+vs[vs.length-1]:vs[0]}`;
+  try{await navigator.clipboard.writeText(`${txt} (${ref})`);toast("Nakopya: "+ref)}catch(e){}}
+function sheet(inner){const l=$("#layer");l.innerHTML=`<div class="sheet ui" id="sh"><div class="card" role="dialog" aria-modal="true">${inner}</div></div>`;$("#sh").addEventListener("click",e=>{if(e.target.id==="sh"||e.target.closest(".x"))l.innerHTML=""});return l}
+const close=()=>$("#layer").innerHTML="";
+function picker(sel){
+  sel=sel||cur.b;const b=bk(sel);
+  const list=t=>books.filter(x=>x.t===t).map(x=>`<button class="cell ${x.id===sel?"cur":""} ${x.ready.length?"":"off"}" data-b="${x.id}"><span>${esc(x.name)}</span>${x.ready.length?'<i class="dot" title="May teksto"></i>':""}</button>`).join("");
+  const chs=Array.from({length:b.chapters},(_,i)=>i+1).map(c=>`<button class="cell ${b.ready.includes(c)?"":"off"} ${sel===cur.b&&c===cur.c?"cur":""}" data-c="${c}">${c}</button>`).join("");
+  const l=sheet(`<div class="toprow"><h2>${esc(b.name)}: pilia ang kapitulo</h2><button class="x" aria-label="Serado">×</button></div><div class="cgrid">${chs}</div><h3>Daan nga Katipan</h3><div class="grid">${list("OT")}</div><h3>Bag-ong Katipan</h3><div class="grid">${list("NT")}</div>`);
+  l.querySelectorAll("[data-b]").forEach(e=>e.onclick=()=>picker(e.dataset.b));
+  l.querySelectorAll("[data-c]").forEach(e=>e.onclick=()=>{close();go(sel,+e.dataset.c)});
+}
+async function finder(){
+  const l=sheet(`<div class="toprow"><h2>Pangita</h2><button class="x" aria-label="Serado">×</button></div><input id="q" type="search" placeholder="Halimbawa: Espiritu Santo" autocomplete="off"><p id="hint" style="color:var(--soft);font-size:13px">Ang mga marka (ng̃, á, â) indi kinahanglan isulat.</p><div id="hits"></div>`);
+  const q=$("#q");q.focus();
+  await Promise.all(books.filter(b=>b.ready.length).map(b=>load(b.id).catch(()=>null)));
+  const run=()=>{const t=fold(q.value.trim());const out=$("#hits");if(t.length<3){out.innerHTML="";return}
+    const hits=[];for(const b of books){const d=cache[b.id];if(!d)continue;for(const ch of d.chapters)for(const v of ch.verses){const plain=v.t.replace(/<\/?i>/g,"");const f=fold(plain);const i=f.indexOf(t);if(i>=0)hits.push({b,c:ch.c,v,plain,i})}}
+    $("#hint").textContent=hits.length?hits.length+" ka bersikulo":"Wala sing nakit-an.";
+    out.innerHTML=hits.slice(0,200).map(h=>{const s=plainNg(h.plain);const nf=fold(s);const j=nf.indexOf(t);
+      // map folded index back onto the displayed string by walking characters
+      let a=0,k=0;while(k<j&&a<s.length){a++;k=fold(s.slice(0,a)).length}let z=a;while(fold(s.slice(a,z)).length<t.length&&z<s.length)z++;
+      return`<button class="hit" data-b="${h.b.id}" data-c="${h.c}" data-v="${h.v.v}"><b>${esc(h.b.name)} ${h.c}:${h.v.v}</b>${esc(s.slice(0,a))}<mark>${esc(s.slice(a,z))}</mark>${esc(s.slice(z))}</button>`}).join("");
+    out.querySelectorAll(".hit").forEach(e=>e.onclick=async()=>{close();go(e.dataset.b,+e.dataset.c);setTimeout(()=>{const el=document.getElementById("v"+e.dataset.v);if(el){el.classList.add("sel");el.scrollIntoView({block:"center"})}},250)})};
+  q.addEventListener("input",run);
+}
+function settings(){
+  const sizes=[15,17,19,22],seg=(id,items,val)=>`<div class="seg" id="${id}">${items.map(([v,l])=>`<button data-v="${v}" class="${String(v)===String(val)?"on":""}">${l}</button>`).join("")}</div>`;
+  const l=sheet(`<div class="toprow"><h2>Teksto</h2><button class="x" aria-label="Serado">×</button></div>
+  <div class="opt"><span>Kadaku sang letra</span>${seg("sz",sizes.map(s=>[s,s===15?"A−":s===22?"A+":"A"]),opts.size)}</div>
+  <div class="opt"><span>“ng̃” subung sang ginbalhag, ukon “ng” lang</span>${seg("ng",[["printed","ng̃"],["plain","ng"]],opts.ng)}</div>
+  <p style="color:var(--soft);font-size:13px;margin-top:14px">Ang teksto amo gid ang ginbalhag: ang 1912 Daan nga Katipan kag ang Bag-ong Katipan nga ginbalhag sa Jaro. Wala ginbag-o ang pagsulat.</p>`);
+  l.querySelectorAll("#sz button").forEach(b=>b.onclick=()=>{opts.size=+b.dataset.v;store.set("size",opts.size);applyOpts();settings()});
+  l.querySelectorAll("#ng button").forEach(b=>b.onclick=()=>{opts.ng=b.dataset.v;store.set("ng",opts.ng);render();settings()});
+}
+$("#where").onclick=()=>picker();$("#find").onclick=finder;$("#aa").onclick=settings;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")close();if($("#layer").innerHTML)return;const[p,n]=neighbours();if(e.key==="ArrowLeft"&&p)go(...p);if(e.key==="ArrowRight"&&n)go(...n)});
+window.addEventListener("hashchange",route);
+(async()=>{applyOpts();
+  try{books=await (await fetch("data/books.json")).json()}catch(e){$("#main").innerHTML='<div class="note ui">Indi makarga ang listahan sang mga tolon-an.</div>';return}
+  if(!location.hash){const last=store.get("last",null);if(last&&bk(last.b))cur=last}
+  route();
+  try{if("serviceWorker" in navigator&&location.protocol==="https:"&&!location.hostname.endsWith("claude.ai"))navigator.serviceWorker.register("sw.js")}catch(e){}
+})();
+}
+</script>
+</body>
+</html>

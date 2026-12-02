@@ -1,0 +1,468 @@
+[
+{
+"id": "GEN",
+"name": "Genesis",
+"t": "OT",
+"chapters": 50,
+"ready": [
+1
+]
+},
+{
+"id": "EXO",
+"name": "Eksodo",
+"t": "OT",
+"chapters": 40,
+"ready": []
+},
+{
+"id": "LEV",
+"name": "Lebitiko",
+"t": "OT",
+"chapters": 27,
+"ready": []
+},
+{
+"id": "NUM",
+"name": "Numeros",
+"t": "OT",
+"chapters": 36,
+"ready": []
+},
+{
+"id": "DEU",
+"name": "Deuteronomio",
+"t": "OT",
+"chapters": 34,
+"ready": []
+},
+{
+"id": "JOS",
+"name": "Josue",
+"t": "OT",
+"chapters": 24,
+"ready": []
+},
+{
+"id": "JDG",
+"name": "Manughukom",
+"t": "OT",
+"chapters": 21,
+"ready": []
+},
+{
+"id": "RUT",
+"name": "Rut",
+"t": "OT",
+"chapters": 4,
+"ready": []
+},
+{
+"id": "1SA",
+"name": "I Samuel",
+"t": "OT",
+"chapters": 31,
+"ready": []
+},
+{
+"id": "2SA",
+"name": "II Samuel",
+"t": "OT",
+"chapters": 24,
+"ready": []
+},
+{
+"id": "1KI",
+"name": "I Hari",
+"t": "OT",
+"chapters": 22,
+"ready": []
+},
+{
+"id": "2KI",
+"name": "II Hari",
+"t": "OT",
+"chapters": 25,
+"ready": []
+},
+{
+"id": "1CH",
+"name": "I Kronika",
+"t": "OT",
+"chapters": 29,
+"ready": []
+},
+{
+"id": "2CH",
+"name": "II Kronika",
+"t": "OT",
+"chapters": 36,
+"ready": []
+},
+{
+"id": "EZR",
+"name": "Esdras",
+"t": "OT",
+"chapters": 10,
+"ready": []
+},
+{
+"id": "NEH",
+"name": "Nehemias",
+"t": "OT",
+"chapters": 13,
+"ready": []
+},
+{
+"id": "EST",
+"name": "Ester",
+"t": "OT",
+"chapters": 10,
+"ready": []
+},
+{
+"id": "JOB",
+"name": "Job",
+"t": "OT",
+"chapters": 42,
+"ready": []
+},
+{
+"id": "PSA",
+"name": "Mga Salmos",
+"t": "OT",
+"chapters": 150,
+"ready": []
+},
+{
+"id": "PRO",
+"name": "Mga Hulubaton",
+"t": "OT",
+"chapters": 31,
+"ready": []
+},
+{
+"id": "ECC",
+"name": "Manugwali",
+"t": "OT",
+"chapters": 12,
+"ready": []
+},
+{
+"id": "SNG",
+"name": "Kalantahon",
+"t": "OT",
+"chapters": 8,
+"ready": []
+},
+{
+"id": "ISA",
+"name": "Isaias",
+"t": "OT",
+"chapters": 66,
+"ready": []
+},
+{
+"id": "JER",
+"name": "Jeremias",
+"t": "OT",
+"chapters": 52,
+"ready": []
+},
+{
+"id": "LAM",
+"name": "Mga Panalabiton",
+"t": "OT",
+"chapters": 5,
+"ready": []
+},
+{
+"id": "EZK",
+"name": "Esekiel",
+"t": "OT",
+"chapters": 48,
+"ready": []
+},
+{
+"id": "DAN",
+"name": "Daniel",
+"t": "OT",
+"chapters": 12,
+"ready": []
+},
+{
+"id": "HOS",
+"name": "Oseas",
+"t": "OT",
+"chapters": 14,
+"ready": []
+},
+{
+"id": "JOL",
+"name": "Joel",
+"t": "OT",
+"chapters": 3,
+"ready": []
+},
+{
+"id": "AMO",
+"name": "Amos",
+"t": "OT",
+"chapters": 9,
+"ready": []
+},
+{
+"id": "OBA",
+"name": "Abdias",
+"t": "OT",
+"chapters": 1,
+"ready": []
+},
+{
+"id": "JON",
+"name": "Jonas",
+"t": "OT",
+"chapters": 4,
+"ready": []
+},
+{
+"id": "MIC",
+"name": "Mikeas",
+"t": "OT",
+"chapters": 7,
+"ready": []
+},
+{
+"id": "NAM",
+"name": "Nahum",
+"t": "OT",
+"chapters": 3,
+"ready": []
+},
+{
+"id": "HAB",
+"name": "Habakuk",
+"t": "OT",
+"chapters": 3,
+"ready": []
+},
+{
+"id": "ZEP",
+"name": "Soponias",
+"t": "OT",
+"chapters": 3,
+"ready": []
+},
+{
+"id": "HAG",
+"name": "Hageo",
+"t": "OT",
+"chapters": 2,
+"ready": []
+},
+{
+"id": "ZEC",
+"name": "Sakarias",
+"t": "OT",
+"chapters": 14,
+"ready": []
+},
+{
+"id": "MAL",
+"name": "Malakias",
+"t": "OT",
+"chapters": 4,
+"ready": []
+},
+{
+"id": "MAT",
+"name": "Mateo",
+"t": "NT",
+"chapters": 28,
+"ready": [
+1
+]
+},
+{
+"id": "MRK",
+"name": "Marcos",
+"t": "NT",
+"chapters": 16,
+"ready": []
+},
+{
+"id": "LUK",
+"name": "Lucas",
+"t": "NT",
+"chapters": 24,
+"ready": []
+},
+{
+"id": "JHN",
+"name": "Juan",
+"t": "NT",
+"chapters": 21,
+"ready": []
+},
+{
+"id": "ACT",
+"name": "Mga Binuhatan",
+"t": "NT",
+"chapters": 28,
+"ready": []
+},
+{
+"id": "ROM",
+"name": "Mga Taga-Roma",
+"t": "NT",
+"chapters": 16,
+"ready": []
+},
+{
+"id": "1CO",
+"name": "I Mga Taga-Corinto",
+"t": "NT",
+"chapters": 16,
+"ready": []
+},
+{
+"id": "2CO",
+"name": "II Mga Taga-Corinto",
+"t": "NT",
+"chapters": 13,
+"ready": []
+},
+{
+"id": "GAL",
+"name": "Mga Taga-Galacia",
+"t": "NT",
+"chapters": 6,
+"ready": []
+},
+{
+"id": "EPH",
+"name": "Mga Taga-Efeso",
+"t": "NT",
+"chapters": 6,
+"ready": []
+},
+{
+"id": "PHP",
+"name": "Mga Taga-Filipo",
+"t": "NT",
+"chapters": 4,
+"ready": []
+},
+{
+"id": "COL",
+"name": "Mga Taga-Colosas",
+"t": "NT",
+"chapters": 4,
+"ready": []
+},
+{
+"id": "1TH",
+"name": "I Mga Taga-Tesalonica",
+"t": "NT",
+"chapters": 5,
+"ready": []
+},
+{
+"id": "2TH",
+"name": "II Mga Taga-Tesalonica",
+"t": "NT",
+"chapters": 3,
+"ready": []
+},
+{
+"id": "1TI",
+"name": "I Kay Timoteo",
+"t": "NT",
+"chapters": 6,
+"ready": []
+},
+{
+"id": "2TI",
+"name": "II Kay Timoteo",
+"t": "NT",
+"chapters": 4,
+"ready": []
+},
+{
+"id": "TIT",
+"name": "Kay Tito",
+"t": "NT",
+"chapters": 3,
+"ready": []
+},
+{
+"id": "PHM",
+"name": "Kay Filemon",
+"t": "NT",
+"chapters": 1,
+"ready": []
+},
+{
+"id": "HEB",
+"name": "Mga Hebreo",
+"t": "NT",
+"chapters": 13,
+"ready": []
+},
+{
+"id": "JAS",
+"name": "Jacobo",
+"t": "NT",
+"chapters": 5,
+"ready": []
+},
+{
+"id": "1PE",
+"name": "I Pedro",
+"t": "NT",
+"chapters": 5,
+"ready": []
+},
+{
+"id": "2PE",
+"name": "II Pedro",
+"t": "NT",
+"chapters": 3,
+"ready": []
+},
+{
+"id": "1JN",
+"name": "I Juan",
+"t": "NT",
+"chapters": 5,
+"ready": []
+},
+{
+"id": "2JN",
+"name": "II Juan",
+"t": "NT",
+"chapters": 1,
+"ready": []
+},
+{
+"id": "3JN",
+"name": "III Juan",
+"t": "NT",
+"chapters": 1,
+"ready": []
+},
+{
+"id": "JUD",
+"name": "Judas",
+"t": "NT",
+"chapters": 1,
+"ready": []
+},
+{
+"id": "REV",
+"name": "Ang Bugna",
+"t": "NT",
+"chapters": 22,
+"ready": []
+}
+]
