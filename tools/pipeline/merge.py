@@ -25,8 +25,12 @@ for p in range(int(a), int(b) + 1):
         c, v = o.get("c"), o.get("v")
         if "h" in o: heads[(c, v)] = o["h"]; continue
         if "t" not in o: continue
-        t = unicodedata.normalize("NFC", o["t"])
+        t = unicodedata.normalize("NFC", o["t"].replace("ĝ", "g\u0303").replace("Ĝ", "G\u0303"))
         ch = chapters.setdefault(c, {})
+        if v in ch and not o.get("cont"):
+            print(f"WARN {c}:{v} appears again on page {p} without cont (duplicate scan?)")
+        if v in ch and t in ch[v]["t"]:
+            continue
         if v in ch:
             prev = ch[v]["t"]
             if prev.endswith("-") and t[:1].islower():

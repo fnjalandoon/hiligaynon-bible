@@ -34,7 +34,13 @@ for p in range(a, b + 1):
         head = trim(im.crop((0, 0, w, int(h * .07))))
         head.save(f"{out}/{n}_head.png")
         body = im.crop((0, int(h * .05), w, h))
-        cols = [trim(body.crop((0, 0, w // 2 + 4, body.height))), trim(body.crop((w // 2 - 4, 0, w, body.height)))]
+        # gutter: the place near the middle whose two flanks carry the least ink (rule or not)
+        g = ImageOps.invert(body.convert("L")).point(lambda v: 255 if v > 90 else 0)
+        x0, x1 = int(w * .40), int(w * .60)
+        colsum = [sum(g.crop((x, 0, x + 1, body.height)).get_flattened_data()) for x in range(x0, x1)]
+        score = lambda i: sum(colsum[max(0, i - 14):max(0, i - 3)]) + sum(colsum[i + 4:i + 15])
+        gx = x0 + min(range(15, len(colsum) - 15), key=score)
+        cols = [trim(body.crop((0, 0, gx - 2, body.height))), trim(body.crop((gx + 3, 0, w, body.height)))]
         k = 0
         for ci, col in enumerate(cols):
             for part in split_rows(col):
