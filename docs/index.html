@@ -45,6 +45,9 @@ main{max-width:38em;margin:0 auto;padding:28px max(5vw,16px,env(safe-area-inset-
 .v.sel{background:var(--mark)}
 .v sup{font-family:Inter,system-ui,sans-serif;font-size:.62em;color:var(--gilt);font-weight:600;margin:0 .18em 0 .1em;vertical-align:.5em}
 #v1 sup{display:none}
+.fns{margin-top:22px;border-top:1px solid var(--line);padding-top:10px;font-size:14.5px;color:var(--soft)}
+.fns p{margin:0 0 4px}
+.fns b{font-family:Inter,system-ui,sans-serif;font-size:12px;color:var(--gilt);margin-right:4px}
 .navrow{display:flex;justify-content:space-between;gap:12px;margin-top:40px;border-top:1px solid var(--line);padding-top:18px}
 .navb{background:var(--panel);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 16px;cursor:pointer}
 .navb[disabled]{opacity:.35;cursor:default}
@@ -112,8 +115,11 @@ async function render(){
   if(ch.verses[0].h)h+=`<p class="head">${rich(plainNg(ch.verses[0].h))}</p>`;
   h+=`<div class="text"><p><span class="drop" aria-label="Kapitulo ${cur.c}">${cur.c}</span>`;
   ch.verses.forEach((v,i)=>{if(i&&v.h)h+=`</p><p class="head">${rich(plainNg(v.h))}</p><p>`;h+=`<span class="v" id="v${v.v}" data-v="${v.v}"><sup>${v.v}</sup>${rich(plainNg(v.t))} </span>`});
-  h+=`</p></div>`+navHtml();
-  if(ch.status!=="proofread")h+=`<div class="note ui">Pilot: ini nga kapitulo gin-transcribe halin sa litrato sang pahina, apang wala pa mausisa sang tawo. Pinduta ang bersikulo para makopya.</div>`;
+  h+=`</p></div>`;
+  const fns=(d.notes||[]).filter(n=>n.c===cur.c);
+  if(fns.length)h+=`<div class="fns">${fns.map(n=>`<p><b>${n.c}:${n.v}</b> ${rich(plainNg(n.fn))}</p>`).join("")}</div>`;
+  h+=navHtml();
+  if(ch.status!=="proofread")h+=`<div class="note ui">Ini nga kapitulo gin-transcribe halin sa litrato sang pahina sang Biblia, apang wala pa mausisa sang tawo. Pinduta ang bersikulo para makopya.</div>`;
   main.innerHTML=h;bindNav();window.scrollTo(0,0);
   main.querySelectorAll(".v").forEach(s=>s.addEventListener("click",()=>{s.classList.toggle("sel");copySel()}));
 }
