@@ -35,6 +35,8 @@ for p in range(int(a), int(b) + 1):
             prev = ch[v]["t"]
             if prev.endswith("-") and t[:1].islower():
                 ch[v]["t"] = prev[:-1] + "\u2063" + t   # page-break split; resolved below
+            elif prev.endswith("-</i>") and t.startswith("<i>") and t[3:4].islower():
+                ch[v]["t"] = prev[:-5] + "\u2063" + t[3:]   # italic word split
             else:
                 ch[v]["t"] = prev + " " + t
         else:
@@ -48,6 +50,9 @@ def resolve(m):
     a, b = m.group(1), m.group(2)
     if len(a) <= 3 and len(b) > len(a) and b.lower().startswith(a.lower()):
         return b                     # next page repeats the whole word
+    cnt = lambda w: len(re.findall(r"(?<![\w-])" + re.escape(w) + r"(?![\w-])", alltext, re.I))
+    if cnt(a + b) > cnt(a + "-" + b):
+        return a + b                 # joined form is the usual spelling in this book
     if b.lower() in ENCL or a.lower().endswith(b.lower()) or re.search(r"\b" + re.escape(a + "-" + b) + r"\b", alltext):
         return a + "-" + b
     return a + b
