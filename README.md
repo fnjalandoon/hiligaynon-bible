@@ -11,7 +11,7 @@ Both editions are in the public domain.
 
 ## Layout
 
-- `site/` is the static web app (no build step). `site/data/books.json` lists the 66 books; `site/data/<ID>.json` holds each book's chapters and verses.
+- `docs/` is the static web app (no build step). `docs/data/books.json` lists the 66 books; `docs/data/<ID>.json` holds each book's chapters and verses.
 - `tools/` holds the text pipeline (OCR cleanup and parsing helpers).
 
 Verse format: `{"v": 3, "t": "text", "h": "optional section heading before this verse"}`. `<i>…</i>` marks words printed in italics.
@@ -19,7 +19,7 @@ Verse format: `{"v": 3, "t": "text", "h": "optional section heading before this 
 ## Run locally
 
 ```
-cd site && python3 -m http.server 8000
+cd docs && python3 -m http.server 8000
 ```
 
 Then open http://localhost:8000.
