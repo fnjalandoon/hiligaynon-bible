@@ -787,7 +787,12 @@
 "name": "Mga Taga-Colosas",
 "t": "NT",
 "chapters": 4,
-"ready": []
+"ready": [
+1,
+2,
+3,
+4
+]
 },
 {
 "id": "1TH",
