@@ -775,7 +775,12 @@
 "name": "Mga Taga-Filipo",
 "t": "NT",
 "chapters": 4,
-"ready": []
+"ready": [
+1,
+2,
+3,
+4
+]
 },
 {
 "id": "COL",
