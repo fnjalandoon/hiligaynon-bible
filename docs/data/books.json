@@ -881,7 +881,11 @@
 "name": "Kay Tito",
 "t": "NT",
 "chapters": 3,
-"ready": []
+"ready": [
+1,
+2,
+3
+]
 },
 {
 "id": "PHM",
