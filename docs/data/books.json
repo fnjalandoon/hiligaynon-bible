@@ -837,7 +837,12 @@
 "name": "II Kay Timoteo",
 "t": "NT",
 "chapters": 4,
-"ready": []
+"ready": [
+1,
+2,
+3,
+4
+]
 },
 {
 "id": "TIT",
