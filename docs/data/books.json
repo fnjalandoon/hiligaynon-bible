@@ -957,7 +957,12 @@
 "name": "I Pedro",
 "t": "NT",
 "chapters": 5,
-"ready": []
+"ready": [1,
+2,
+3,
+4,
+5
+]
 },
 {
 "id": "2PE",
