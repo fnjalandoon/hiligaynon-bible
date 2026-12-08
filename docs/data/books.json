@@ -969,7 +969,10 @@
 "name": "II Pedro",
 "t": "NT",
 "chapters": 3,
-"ready": []
+"ready": [1,
+2,
+3
+]
 },
 {
 "id": "1JN",
