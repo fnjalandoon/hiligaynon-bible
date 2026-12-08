@@ -979,14 +979,20 @@
 "name": "I Juan",
 "t": "NT",
 "chapters": 5,
-"ready": []
+"ready": [1,
+2,
+3,
+4,
+5
+]
 },
 {
 "id": "2JN",
 "name": "II Juan",
 "t": "NT",
 "chapters": 1,
-"ready": []
+"ready": [1
+]
 },
 {
 "id": "3JN",
