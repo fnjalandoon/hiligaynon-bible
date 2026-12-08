@@ -999,14 +999,14 @@
 "name": "III Juan",
 "t": "NT",
 "chapters": 1,
-"ready": []
+"ready": [1]
 },
 {
 "id": "JUD",
 "name": "Judas",
 "t": "NT",
 "chapters": 1,
-"ready": []
+"ready": [1]
 },
 {
 "id": "REV",
