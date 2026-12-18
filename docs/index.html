@@ -74,6 +74,9 @@ main{max-width:38em;margin:0 auto;padding:28px max(5vw,16px,env(safe-area-inset-
 .seg{display:flex;gap:4px}
 .seg button{border:1px solid var(--line);background:var(--panel);border-radius:8px;min-width:44px;min-height:40px;padding:4px 10px;cursor:pointer}
 .seg button.on{background:var(--bind);color:var(--bindink);border-color:var(--bind)}
+.credit p{margin:0}
+#visits{margin-top:4px;font-variant-numeric:tabular-nums}
+.credit{max-width:38em;margin:0 auto;padding:16px max(5vw,16px) calc(env(safe-area-inset-bottom,0px) + 24px);border-top:1px solid var(--line);text-align:center;color:var(--soft);font-size:13px;line-height:1.5}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:20}
 @media(max-width:520px){.text{text-align:left}header .brand small{display:none}.hb{padding:6px 10px}main{padding-top:20px}}
 @media (prefers-reduced-motion:reduce){.v{transition:none}}
@@ -87,6 +90,7 @@ main{max-width:38em;margin:0 auto;padding:28px max(5vw,16px,env(safe-area-inset-
   <button class="hb" id="aa" aria-label="Pagpahamtang sang teksto">Aa</button>
 </header>
 <main id="main"><p class="src">Ginakarga…</p></main>
+<footer class="credit ui"><p>A project by Rev. Dr. Francis Neil G. Jalando-on, made together with Claude.</p><p id="visits" hidden></p></footer>
 <div id="layer"></div>
 <script>
 {
@@ -172,6 +176,16 @@ window.addEventListener("hashchange",route);
   try{if("serviceWorker" in navigator&&location.protocol==="https:"&&!location.hostname.endsWith("claude.ai"))navigator.serviceWorker.register("sw.js")}catch(e){}
 })();
 }
+</script>
+<script>
+// Visit counter: free Abacus counting service, no account needed.
+// Counts once per browser session (not on every chapter change) and shows the total in the footer.
+(()=>{const ns="hiligaynon-bible-vercel",key="visits",el=document.getElementById("visits");
+  let seen=false;try{seen=sessionStorage.getItem("hb:counted")==="1"}catch(e){}
+  fetch(`https://abacus.jasoncameron.dev/${seen?"get":"hit"}/${ns}/${key}`).then(r=>r.ok?r.json():null).then(d=>{
+    if(!d||typeof d.value!=="number")return;
+    try{sessionStorage.setItem("hb:counted","1")}catch(e){}
+    el.textContent="Visits: "+d.value.toLocaleString("en-US");el.hidden=false}).catch(()=>{})})();
 </script>
 </body>
 </html>
